@@ -1,5 +1,12 @@
 import 'package:flutter/material.dart';
-import '../base/res/styles/app_styles.dart'; // 1. Import our new styles file!
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import '../base/res/styles/app_styles.dart';
+import '../base/res/media.dart';
+import '../base/widgets/app_double_text.dart';
+import '../base/widgets/ticket_view.dart';
+import '../base/utils/app_json.dart';
+import '../base/widgets/hotel.dart';
+import 'all_tickets.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -7,52 +14,91 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppStyles.bgColor, // Light grey background so white cards pop
       body: ListView(
         children: [
+          const SizedBox(height: 40), // Top breathing room
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(
               children: [
+                // Greeting + Logo Row
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    // 2. Removed "const" from this Column because the styles inside are dynamic
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          "Good morning",
-                          style: AppStyles.headLineStyle3, // 3. Using centralized style
-                        ),
+                        Text("Good morning", style: AppStyles.headLineStyle3),
                         const SizedBox(height: 5),
-                        Text(
-                          "Book Tickets",
-                          style: AppStyles.headLineStyle1, // 3. Using centralized style
-                        ),
+                        Text("Book Tickets", style: AppStyles.headLineStyle1),
                       ],
                     ),
-                    // The updated Image Container
                     Container(
                       width: 50,
                       height: 50,
                       decoration: BoxDecoration(
-                        // borderRadius curves the corners by 10 pixels
                         borderRadius: BorderRadius.circular(10),
-                        // DecorationImage paints our image inside the box
                         image: const DecorationImage(
-                          fit: BoxFit.cover, // Ensures the image fills the box perfectly
-                          image: AssetImage("assets/images/teno.png"), // <-- CHANGE TO YOUR FILE NAME!
+                          fit: BoxFit.cover,
+                          image: AssetImage(AppMedia.logo),
                         ),
                       ),
                     ),
                   ],
                 ),
-                const Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text("search icon"),
-                    Text("empty space"),
-                  ],
+                const SizedBox(height: 25),
+                // White Rounded Search Bar
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    color: const Color(0xFFF4F6FD),
+                  ),
+                  child: const Row(
+                    children: [
+                      Icon(
+                        FluentIcons.search_24_regular,
+                        color: Color(0xFFBFC205),
+                      ),
+                      SizedBox(width: 5),
+                      Text("Search"),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 40),
+                // Reusable Section Header (Step 3)
+                AppDoubleText(
+                  bigText: 'Upcoming Flights',
+                  smallText: 'View all',
+                  func: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const AllTickets()),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: ticketList
+                        .map((singleTicket) => TicketView(ticket: singleTicket))
+                        .toList(),
+                  ),
+                ),
+                const SizedBox(height: 40),
+                AppDoubleText(
+                  bigText: 'Hotels',
+                  smallText: 'View all',
+                  func: () {},
+                ),
+                const SizedBox(height: 20),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: hotelList
+                        .map((singleHotel) => Hotel(hotel: singleHotel))
+                        .toList(),
+                  ),
                 ),
               ],
             ),
