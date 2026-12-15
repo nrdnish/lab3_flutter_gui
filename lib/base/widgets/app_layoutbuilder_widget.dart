@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 class AppLayoutBuilderWidget extends StatelessWidget {
   final int randomDivider;
   final double width;
+  final bool? isColor;
 
   const AppLayoutBuilderWidget({
     super.key,
     required this.randomDivider,
     this.width = 3, // Optional parameter with a default value of 3
+    this.isColor,
   });
 
   @override
@@ -25,8 +27,10 @@ class AppLayoutBuilderWidget extends StatelessWidget {
                 (index) => SizedBox(
               width: width,
               height: 1,
-              child: const DecoratedBox(
-                decoration: BoxDecoration(color: Colors.white),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: isColor == null ? Colors.white : Colors.grey.shade300,
+                ),
               ),
             ),
           ),

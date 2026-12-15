@@ -39,17 +39,38 @@ List<Map<String, dynamic>> hotelList = [
 'place': 'Open Space',
 'destination': 'London',
 'price': 25,
+'detail':
+'Open Space is a modern boutique hotel located in central London, offering minimalist interiors, high-speed fiber Wi-Fi, 24-hour concierge service, and easy access to major transit hubs and landmarks.',
+'images': [
+'hotel_room.png',
+'city_view.png',
+'pool_view.png',
+],
 },
 {
 'image': 'city_view.png',
 'place': 'Global Will',
 'destination': 'London',
 'price': 40,
+'detail':
+'Global Will features panoramic skyline views across London, soundproof executive suites, complimentary breakfast dining, and a rooftop lounge tailored for both business and leisure travelers.',
+'images': [
+'city_view.png',
+'hotel_room.png',
+'pool_view.png',
+],
 },
 {
 'image': 'pool_view.png',
 'place': 'Best City Pool',
 'destination': 'Dubai',
 'price': 68,
+'detail':
+'Best City Pool offers resort-style luxury in the heart of Dubai, complete with a temperature-controlled infinity pool, private cabanas, spa facilities, and direct shuttle access to downtown.',
+'images': [
+'pool_view.png',
+'city_view.png',
+'hotel_room.png',
+],
 },
 ];

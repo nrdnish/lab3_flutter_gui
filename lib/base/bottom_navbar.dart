@@ -1,6 +1,9 @@
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import '../screens/home_screen.dart';
+import '../screens/search/search_screen.dart';
+import '../screens/ticket/ticket_screen.dart';
+import '../screens/profile/profile_screen.dart';
 
 // 1. This is a StatefulWidget because the active tab will change
 class BottomNavBar extends StatefulWidget {
@@ -17,9 +20,9 @@ class _BottomNavBarState extends State<BottomNavBar> {
   // 3. A list of basic screens to show depending on the selected tab
   final appScreens = [
     const HomeScreen(), // <--- Replaced the Center(Text("Home")) with this
-    const Center(child: Text("Search")),
-    const Center(child: Text("Tickets")),
-    const Center(child: Text("Profile")),
+    const SearchScreen(),
+    const TicketScreen(),
+    const ProfileScreen(),
   ];
 
   // 4. The function that runs when a user taps a bottom icon
@@ -33,10 +36,6 @@ class _BottomNavBarState extends State<BottomNavBar> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("My Tickets"),
-      ),
-      // 5. The body displays whichever screen matches our selected index
       body: appScreens[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
@@ -45,7 +44,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
         unselectedItemColor: const Color(0xFF526480),
         showSelectedLabels: false, // Hides the text label on the active tab
         showUnselectedLabels: false,
-        // 6. The 4 tabs using the Fluent icons we downloaded
+
         items: const [
           BottomNavigationBarItem(
             icon: Icon(FluentIcons.home_24_regular),
