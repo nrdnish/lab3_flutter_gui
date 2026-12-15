@@ -1,4 +1,4 @@
-# lab2_flutter_gui
+# lab3_flutter_gui
 
 A new Flutter project.
 
